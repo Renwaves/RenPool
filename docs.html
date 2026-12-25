@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenPool Help and Documentation</title>
+<style>body{margin:0}</style>
+</head>
+<body>
+<style>
+.renpool-docs{--rd-green:#5FA63A;--rd-deep:#4C8A2C;--rd-ink:#1f2937;--rd-muted:#647067;--rd-line:#e2e8e0;--rd-soft:#f7f8f5;--rd-navy:#030f23;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--rd-ink);line-height:1.7;width:100%;margin:0;padding:0}
+.renpool-docs *{box-sizing:border-box}.hero-section,.entry-hero,.page-header,header.entry-header{display:none!important}.entry-content.single-content,.entry-content,article,.content-wrap,.main-content,#content,#primary,.site-main{padding-top:0!important;margin-top:0!important}.renpool-docs .rd-hero{position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;width:calc(100vw - 70px);margin-left:calc(50% - 50vw + 35px);min-height:560px;background:linear-gradient(105deg,rgba(3,15,35,.96),rgba(3,15,35,.78)),radial-gradient(circle at 80% 20%,rgba(95,166,58,.38),transparent 40%);color:#fff;padding:90px clamp(28px,7vw,88px);margin-bottom:38px}
+.renpool-docs .rd-eyebrow{display:inline-flex;align-self:flex-start;padding:9px 16px;margin-bottom:16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font:700 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.renpool-docs .rd-title{font-size:clamp(42px,6vw,76px);font-weight:800;line-height:1.04;letter-spacing:-.03em;margin:0 0 22px;color:#fff;max-width:900px}
+.renpool-docs .rd-hero p{max-width:720px;color:rgba(255,255,255,.88);font-size:18px;line-height:1.7;margin:0 0 28px}
+.renpool-docs .rd-actions{display:flex;flex-wrap:wrap;gap:12px}.renpool-docs .rd-button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 23px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid #5FA63A;background:#5FA63A;color:#fff}.renpool-docs .rd-button.secondary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+.renpool-docs .rd-layout{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+.renpool-docs .rd-toc{position:sticky;top:24px;border:1px solid var(--rd-line);border-radius:16px;padding:20px;background:#fff}.renpool-docs .rd-toc strong{display:block;margin-bottom:10px}.renpool-docs .rd-toc a{display:block;padding:5px 0;text-decoration:none;font-size:13px;color:var(--rd-deep)}
+.renpool-docs .rd-content{min-width:0}.renpool-docs section{scroll-margin-top:24px;margin:0 0 38px}.renpool-docs h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.025em;margin:0 0 14px;color:var(--rd-ink)}.renpool-docs h3{font-size:19px;line-height:1.3;margin:24px 0 8px}.renpool-docs p{margin:0 0 14px}.renpool-docs ul,.renpool-docs ol{padding-left:22px;margin:10px 0 18px}.renpool-docs li{margin:5px 0}
+.renpool-docs .rd-note{padding:16px 18px;border-left:4px solid var(--rd-green);background:var(--rd-soft);border-radius:0 12px 12px 0;margin:18px 0}.renpool-docs .rd-warning{border-left-color:#d28a2e;background:#fff8ed}.renpool-docs .rd-table-wrap{overflow-x:auto;border:1px solid var(--rd-line);border-radius:14px;margin:20px 0}.renpool-docs table{width:100%;min-width:540px;border-collapse:collapse;font-size:14px}.renpool-docs th{background:#1f2937;color:#fff;text-align:left;padding:12px 14px;border-bottom:3px solid var(--rd-green);font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em}.renpool-docs td{padding:12px 14px;border-bottom:1px solid #edf1e9;vertical-align:top}.renpool-docs tr:nth-child(even) td{background:#f3f9ef}.renpool-docs .rd-content a{color:var(--rd-deep);text-underline-offset:3px}
+.renpool-docs .rd-faq details{border:1px solid var(--rd-line);border-radius:12px;padding:15px 18px;margin:10px 0;background:#fff}.renpool-docs .rd-faq summary{font-weight:700;cursor:pointer}.renpool-docs .rd-faq details p{margin:12px 0 0;color:var(--rd-muted)}
+@media(max-width:800px){.renpool-docs .rd-layout{grid-template-columns:1fr}.renpool-docs .rd-toc{position:static}.renpool-docs .rd-hero{width:100vw;margin-left:calc(50% - 50vw);min-height:480px;padding:72px 24px}.renpool-docs .rd-title{font-size:clamp(38px,11vw,56px)}}
+</style>
+<div class="renpool-docs">
+<section class="rd-hero">
+<span class="rd-eyebrow">RenPool · User guide</span>
+<h1 class="rd-title">RenPool Help &amp; Documentation</h1>
+<p>Learn how to estimate domestic swimming-pool heat losses with RenPool, understand each input, interpret the component breakdown, and export your results. This guide describes the current browser-based RenPool calculator.</p>
+<div class="rd-actions"><a class="rd-button" href="index.html">Open RenPool calculator</a><a class="rd-button secondary" href="https://renwaves.com/swimming-pool-heating-load-calculation/">Read the pool heat-loss handbook</a></div>
+</section>
+<div class="rd-layout">
+<aside class="rd-toc"><strong>On this page</strong>
+<a href="#quick-start">1. Quick start</a><a href="#pool-geometry">2. Pool geometry</a><a href="#conditions">3. Design conditions</a><a href="#loss-inputs">4. Heat-loss inputs</a><a href="#warmup">5. Warm-up and plant</a><a href="#results">6. Understanding results</a><a href="#workflow">7. Recommended workflow</a><a href="#troubleshooting">8. Troubleshooting</a><a href="#limitations">9. Scope and limitations</a><a href="#faq">10. FAQs</a>
+</aside>
+<main class="rd-content">
+<section id="quick-start"><h2>1. Quick start</h2>
+<p>RenPool estimates the thermal load associated with heating a domestic swimming pool. It separates continuous operating losses from the temporary energy rate required to warm the initial water volume.</p>
+<ol><li>Choose <strong>Indoor</strong> or <strong>Outdoor</strong> pool operation.</li><li>Select a rectangular pool or enter a custom water surface area.</li><li>Enter the pool dimensions, average depth and target water temperature.</li><li>Set the air temperature and humidity. Air speed, activity factor, covered hours, shell and heat-source inputs are under <strong>Advanced settings</strong>.</li><li>Enter cover, shell, make-up-water and (for outdoor pools) solar assumptions.</li><li>Set the initial water temperature, warm-up time and heat-source performance assumptions.</li><li>Select <strong>Calculate</strong> and review the load breakdown, result cards and design checks.</li></ol>
+<div class="rd-note"><strong>Tip:</strong> Start with one clearly defined design case. If the pool has different occupied, unoccupied, covered or uncovered schedules, calculate each case separately rather than mixing incompatible conditions.</div>
+</section>
+<section id="pool-geometry"><h2>2. Pool geometry</h2>
+<div class="rd-table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th><th>How to enter it</th></tr></thead><tbody>
+<tr><td>Pool shape</td><td>Rectangular or custom surface area.</td><td>Choose rectangular when length and width describe the water surface. Choose custom area for irregular shapes.</td></tr>
+<tr><td>Length and width</td><td>Plan dimensions of a rectangular water surface.</td><td>Enter in metres. RenPool calculates the surface area from L × W.</td></tr>
+<tr><td>Custom surface area</td><td>Actual exposed water area for a non-rectangular pool.</td><td>Enter the measured or drawing-derived area in m².</td></tr>
+<tr><td>Average depth</td><td>Representative water depth used for volume.</td><td>Enter in metres; volume is surface area × average depth.</td></tr>
+</tbody></table></div>
+<p>For a rectangular pool, the calculator uses <strong>A = L × W</strong> and <strong>V = A × d</strong>. For irregular pools, use the actual surface area and a defensible average depth. Avoid using the overall building footprint or deck area as the water surface area.</p>
+</section>
+<section id="conditions"><h2>3. Design conditions</h2>
+<div class="rd-table-wrap"><table><thead><tr><th>Input</th><th>Purpose</th><th>Guidance</th></tr></thead><tbody>
+<tr><td>Water temperature</td><td>Pool setpoint and reference temperature for heat transfer.</td><td>Use the intended operating setpoint in °C.</td></tr>
+<tr><td>Air temperature</td><td>Adjacent room or outdoor air temperature.</td><td>Use a representative design condition, not an annual average unless that is the intended study.</td></tr>
+<tr><td>Relative humidity</td><td>Used to determine room-air dew point for the evaporation estimate.</td><td>Enter percent RH from 1 to 100. For indoor pools, use the planned natatorium control condition.</td></tr>
+<tr><td>Air speed</td><td>Air velocity over the water surface.</td><td>Enter m/s. Local air movement can materially affect evaporation.</td></tr>
+<tr><td>Activity factor</td><td>Represents pool use and disturbance of the water surface.</td><td>Select the category that best matches the actual use; water features may need separate analysis.</td></tr>
+</tbody></table></div>
+<div class="rd-note"><strong>Evaporation method:</strong> RenPool uses a simplified ASHRAE SI empirical relationship for the indoor-pool evaporation estimate. It calculates saturation pressure at pool-water temperature and room-air dew point, then applies the selected activity factor and cover reduction. Review the method and assumptions in the <a href="https://renwaves.com/swimming-pool-heating-load-calculation/">pool heat-loss handbook</a>.</div>
+</section>
+<section id="loss-inputs"><h2>4. Heat-loss and gain inputs</h2>
+<h3>Pool cover reduction</h3><p>Enter the percentage reduction in evaporation that you want to apply while the pool is covered. This is a user assumption, not a universal performance value. Base it on cover manufacturer data, test evidence or measured operation, and enter the covered hours per day under Advanced settings.</p>
+<h3>Convection coefficient</h3><p>Enter the selected convective heat-transfer coefficient in W/m²·K. The value depends on air speed and geometry. Use a project-appropriate assumption and test sensitivity where it is uncertain.</p>
+<h3>Long-wave radiation</h3><p>Enter the effective radiant temperature and surface emissivity. The radiant temperature represents the effective surrounding surfaces indoors or the sky/surroundings outdoors; it is not automatically the same as air temperature.</p>
+<h3>Pool shell</h3><p>Enter the overall U-value, wetted shell area and representative ground temperature. The shell area should include the wetted floor and walls, not the pool deck. If the floor and walls have different constructions or boundary temperatures, calculate separate cases outside this simplified single-zone input.</p>
+<h3>Make-up water</h3><p>Enter the daily replacement-water quantity in litres per day and its supply temperature. The calculator estimates the energy needed to raise this water to the pool setpoint. Include realistic water replacement, backwashing and splash-out assumptions without double-counting evaporated water if your input definition already includes it.</p>
+<h3>Outdoor solar gain</h3><p>For outdoor pools, enter incident solar irradiance, an effective absorption fraction and a shading multiplier. RenPool treats this as a user-entered instantaneous/peak estimate. It does not retrieve local weather or calculate annual solar exposure.</p>
+</section>
+<section id="plant-sizing"><h2>Pool hall, plant sizing and report</h2>
+<p>These optional inputs are under <strong>Advanced settings</strong>. For indoor pools, enter the hall floor area and its heat loss per m² to add the hall load. Boiler capacity is the total load times the boiler factor. Burner capacity is boiler capacity times the burner factor. Gas flow is burner capacity divided by the fuel heating value.</p>
+<p>Report details appear on the printed sheet with two signature boxes. They stay in your browser.</p></section>
+<section id="warmup"><h2>5. Warm-up and heat-source assumptions</h2>
+<p>Enter the initial water temperature and the required warm-up duration. RenPool estimates the average rate needed to raise the full water volume to the target setpoint. The warm-up result is displayed separately from the steady-state operating load.</p>
+<div class="rd-note"><strong>Important:</strong> The combined peak estimate adds warm-up and maintenance output as a conservative simultaneous case. Use it only when the pool must warm up while also meeting the full operating losses.</div>
+<p>For the equipment input estimate, enter the assumed heater efficiency and heat-pump COP. For fuel use, enter the fuel heating value in kWh per fuel unit. These are user-supplied assumptions: verify them against manufacturer performance data and the actual operating temperatures.</p>
+</section>
+<section id="results"><h2>6. Understanding the results</h2>
+<div class="rd-table-wrap"><table><thead><tr><th>Result</th><th>What it represents</th></tr></thead><tbody>
+<tr><td>Steady-state load</td><td>Net pool-water heat loss after the entered gain terms, with a lower limit of zero.</td></tr>
+<tr><td>Initial warm-up</td><td>Average thermal rate required to heat the initial pool water over the selected time.</td></tr>
+<tr><td>Maintenance output</td><td>Daily thermal energy divided by heater availability hours.</td></tr>
+<tr><td>Combined peak estimate</td><td>Maintenance output plus warm-up rate, assuming both occur together.</td></tr>
+<tr><td>Evaporation</td><td>Estimated evaporated water mass rate in kg/h, derived from the evaporation heat term.</td></tr>
+<tr><td>Heater input</td><td>Combined thermal duty divided by the entered heater efficiency.</td></tr>
+<tr><td>Heat-pump electricity</td><td>Combined thermal duty divided by the entered COP.</td></tr>
+<tr><td>Daily thermal energy</td><td>Average steady-state load over 24 hours. Cover savings apply only during covered hours. Warm-up is excluded.</td></tr>
+<tr><td>Fuel use</td><td>Indicative fuel flow per hour and daily fuel use based on the entered heating value and efficiency.</td></tr>
+</tbody></table></div>
+<p>The component table shows evaporation, convection, long-wave radiation, shell conduction, make-up water and solar gain. A negative solar term is shown as a gain. The design-check panel flags selected input conditions; it is not a standards-compliance assessment.</p>
+</section>
+<section id="workflow"><h2>7. Recommended calculation workflow</h2>
+<ol><li>Define a realistic design case and record the source of each input.</li><li>Confirm water surface area, average depth and wetted shell area independently.</li><li>Use appropriate indoor humidity or outdoor weather conditions for the case being evaluated.</li><li>Run the estimate with the cover open and covered if both states occur in operation.</li><li>Compare occupied and unoccupied activity assumptions where relevant.</li><li>Test sensitivity to uncertain values such as air speed, activity factor, cover reduction, U-value and COP.</li><li>Export the CSV and retain the input assumptions with the calculation record.</li><li>Confirm the final plant selection with manufacturer data and a project-specific engineering review.</li></ol>
+</section>
+<section id="troubleshooting"><h2>8. Troubleshooting</h2>
+<div class="rd-table-wrap"><table><thead><tr><th>What you see</th><th>Possible reason</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Evaporation load appears unusually high</td><td>Water/air temperature difference, low RH, high air speed or high activity factor.</td><td>Check RH, dew point, air velocity, pool use and the units of each input.</td></tr>
+<tr><td>Steady-state load is zero</td><td>Entered gains offset or exceed the calculated losses.</td><td>Review solar gain, radiant temperature and signed convection. Zero output does not prove that no heater capacity is needed.</td></tr>
+<tr><td>Warm-up load is very high</td><td>Short warm-up time, large water volume or large temperature rise.</td><td>Check dimensions, average depth, initial temperature and time in hours.</td></tr>
+<tr><td>Heat-pump electrical input looks implausible</td><td>COP entered does not match the actual operating conditions.</td><td>Use manufacturer capacity and COP at the relevant source and leaving-water temperatures.</td></tr>
+<tr><td>Fuel use looks wrong</td><td>Fuel heating value or fuel unit does not match the selected fuel basis.</td><td>Check whether the value is kWh per m³, kg or another unit, and use a consistent basis.</td></tr>
+</tbody></table></div>
+</section>
+<section id="limitations"><h2>9. Scope and engineering limitations</h2>
+<div class="rd-note rd-warning"><strong>Preliminary estimator only.</strong> RenPool is intended for early-stage pool-water heating estimates. It is not a complete HVAC design, equipment selection package or code-compliance tool.</div>
+<ul><li>Indoor dehumidification, ventilation heating, exhaust balance and condensation analysis are not calculated.</li><li>Outdoor wind and sky conditions are represented by user-entered values; hourly weather and annual simulation are not included.</li><li>Solar input is user-entered and does not represent a weather-derived annual solar model.</li><li>Pool features, fountains, slides, splash decks and changing occupancy may need separate zones and activity calculations.</li><li>Pipework, storage, heat exchanger, distribution and standby losses are excluded unless represented by user assumptions.</li><li>Manufacturer capacity maps, cycling, modulation, redundancy, water chemistry and local regulatory requirements require separate review.</li></ul>
+<p>The calculation runs in the browser. The tool does not send entered pool values to Renwaves servers. Use the CSV export to keep a local record of your assumptions and results.</p>
+</section>
+<section class="rd-faq" id="faq"><h2>10. Frequently asked questions</h2>
+<details><summary>Does RenPool size a boiler or heat pump?</summary><p>It estimates a preliminary thermal duty and corresponding input from the efficiency or COP you enter. Final selection requires manufacturer performance at the actual source and delivery temperatures, capacity modulation, redundancy and local code checks.</p></details>
+<details><summary>Does RenPool include evaporation?</summary><p>Yes. It estimates evaporation using a simplified ASHRAE SI empirical relationship, air conditions and an activity factor. Air-side dehumidification equipment is not sized.</p></details>
+<details><summary>Why is warm-up load separate?</summary><p>Initial heat-up is temporary. Keeping it separate from continuous operating losses helps compare warm-up times and determine whether start-up and normal operation overlap.</p></details>
+<details><summary>Can I use RenPool for an outdoor pool?</summary><p>Yes, for preliminary estimates. Outdoor wind, long-wave sky radiation and solar gains vary with weather and time. Enter representative conditions and evaluate multiple design cases.</p></details>
+<details><summary>Does RenPool calculate annual energy use?</summary><p>No. It estimates thermal rates and daily thermal energy from the conditions and cover schedule you enter. Annual energy requires time-varying weather, pool schedules, cover schedules, solar gains and plant performance.</p></details>
+<details><summary>Can I save or export my calculation?</summary><p>Use the CSV export to download inputs and calculated results, or use the print option to create a printable report from your browser. The calculator does not save inputs to a Renwaves account.</p></details>
+</section>
+</main></div></div>
+</body>
+</html>

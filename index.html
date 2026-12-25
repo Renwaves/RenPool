@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenPool: Swimming Pool Heating Load Calculator</title>
+<style>body{margin:0}</style>
+</head>
+<body>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+.renpool{--g:#5FA63A;--gd:#4C8A2C;--bright:#8CE05B;--ink:#1f2937;--muted:#6b7280;--line:#e2e8e0;--soft:#f7f8f5;--navy:#030f23;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.6}.renpool *{box-sizing:border-box}.renpool .rp-hero{background:linear-gradient(125deg,#030f23,#123b37);color:#fff;padding:clamp(70px,9vw,120px) max(24px,calc((100% - 1200px)/2));margin:28px 0 42px}.renpool .rp-hero h1{font-size:clamp(38px,5vw,64px);line-height:1.05;margin:18px 0;color:#fff;font-weight:800}.renpool .rp-hero h1 span{color:var(--bright)}.renpool .rp-hero p{max-width:760px;color:#d9e3dd;font-size:17px}.renpool .rp-eyebrow{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--bright)}.renpool .rp-btn{display:inline-block;background:var(--g);color:#fff!important;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:12px 8px 0 0}.renpool .rp-wrap{max-width:1280px;margin:0 auto;padding:0 22px}.renpool .rp-app{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 16px 48px #1f293710;padding:24px;margin:0 auto 55px}.renpool .rp-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}.renpool .rp-head h2{margin:0;font-size:24px}.renpool .rp-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.renpool .rp-grid{display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:20px;align-items:start}.renpool .rp-stack{display:flex;flex-direction:column;gap:14px}.renpool .rp-card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:17px}.renpool .rp-card h3{margin:0 0 13px;color:var(--gd);font-size:16px}.renpool .rp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.renpool .rp-field{min-width:0}.renpool .rp-field.full{grid-column:1/-1}.renpool .rp-field label{display:block;font-size:11px;font-weight:700;margin-bottom:5px;color:#374151}.renpool .rp-field input,.renpool .rp-field select{width:100%;height:39px;border:1px solid #d5ded2;border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);font:500 13px Inter, sans-serif}.renpool .rp-field small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.renpool .rp-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.renpool button{border:1px solid var(--g);background:var(--g);color:#fff;padding:11px 16px;border-radius:999px;font-weight:700;cursor:pointer}.renpool button.rp-secondary{background:#fff;color:var(--gd)}.renpool .rp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.renpool .rp-kpi{background:#fff;border:1px solid #cfe0c6;border-radius:13px;padding:15px}.renpool .rp-kpi span{display:block;color:var(--gd);font-size:12px;font-weight:700}.renpool .rp-kpi strong{display:block;font:700 clamp(22px,3vw,31px) 'JetBrains Mono',monospace;margin:5px 0}.renpool .rp-kpi small{font-size:10px;color:var(--muted)}.renpool .rp-table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.renpool table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}.renpool th{background:#1f2937;color:#fff;text-align:left;padding:11px;border-bottom:3px solid var(--g)}.renpool td{padding:10px;border-top:1px solid #edf1e9}.renpool tbody tr:nth-child(even){background:#f3f9ef}.renpool td:last-child{text-align:right;font:600 12px 'JetBrains Mono',monospace}.renpool .rp-note{padding:13px 15px;border-left:3px solid var(--g);background:#f2f8ed;border-radius:0 10px 10px 0;color:#53634d;font-size:12px;margin:14px 0}.renpool .rp-warning{background:#fff9e9;border-color:#d6a33a;color:#69552b}.renpool .rp-section{max-width:1000px;margin:0 auto 48px}.renpool .rp-section h2{font-size:clamp(25px,3vw,34px);margin:0 0 12px}.renpool .rp-section h3{font-size:18px;margin:24px 0 8px}.renpool .rp-section p,.renpool .rp-section li{color:#5f6874;font-size:14px;line-height:1.8}.renpool .rp-section a{color:var(--gd);font-weight:700}.renpool .rp-faq details{border:1px solid var(--line);border-radius:10px;margin:9px 0;padding:13px 16px}.renpool .rp-faq summary{font-weight:700;cursor:pointer}.renpool .rp-faq p{margin-bottom:0}.renpool .rp-status{font-size:11px;color:var(--gd);font-weight:700}.renpool .rp-error{display:none;color:#9b2620;background:#fff0ee;padding:10px;border-radius:8px;margin-top:10px;font-size:12px}
+@media(max-width:900px){.renpool .rp-grid{grid-template-columns:1fr}}@media(max-width:620px){.renpool .rp-app{padding:13px}.renpool .rp-fields{grid-template-columns:1fr 1fr}.renpool .rp-kpis{grid-template-columns:1fr 1fr}.renpool .rp-wrap{padding:0 12px}}
+
+/* RenPool hero and explanation aligned with RenBEM */
+.renpool .rp-hero{position:relative;display:flex;align-items:center;width:calc(100vw - 70px);margin:32px 0 52px calc(50% - 50vw + 35px);min-height:max(100vh,740px);overflow:hidden;padding:0;color:#fff;background:#030f23}
+.renpool .rp-hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 78% 32%,rgba(95,166,58,.28),transparent 30%),linear-gradient(115deg,#030f23 0%,#102b35 58%,#183b31 100%)}
+.renpool .rp-hero-grid{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:64px 64px}
+.renpool .rp-hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(3,15,35,.92) 0%,rgba(3,15,35,.82) 48%,rgba(3,15,35,.38) 100%)}
+.renpool .rp-hero-inner{position:relative;z-index:2;width:min(1320px,calc(100% - 64px));max-width:1320px;margin:0 auto;padding:140px 0 100px}
+.renpool .rp-hero-copy{max-width:760px}.renpool .rp-eyebrow{display:inline-flex;padding:10px 18px;margin-bottom:24px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font:700 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.renpool .rp-hero h1{margin:0 0 28px!important;color:#fff;font-size:clamp(48px,6vw,84px);font-weight:800;line-height:1.02;letter-spacing:-.03em}.renpool .rp-hero h1 span{color:#8CE05B;text-shadow:0 0 30px rgba(140,224,91,.35)}
+.renpool .rp-hero p{max-width:620px;margin:0 0 34px;color:rgba(255,255,255,.88);font-size:19px;line-height:1.7}
+.renpool .rp-hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}.renpool .rp-hero .rp-btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 26px;margin:0;border-radius:999px;font-size:14px;transition:all .25s ease}.renpool .rp-hero .rp-btn-primary{background:#5FA63A;border:1px solid #5FA63A;color:#fff!important;box-shadow:0 12px 32px rgba(95,166,58,.28)}.renpool .rp-hero .rp-btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff!important;backdrop-filter:blur(10px)}.renpool .rp-hero .rp-btn:hover{transform:translateY(-3px)}
+.renpool .rp-meta{display:flex;flex-wrap:wrap;gap:12px 26px}.renpool .rp-meta span{font-size:13px;color:rgba(255,255,255,.75);font-weight:600}.renpool .rp-meta b{font:700 14px 'JetBrains Mono',monospace;color:#8CE05B;margin-right:6px}
+.renpool .rp-kicker{display:inline-block;margin-bottom:12px;color:#4C8A2C;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.renpool .rp-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 38px}.renpool .rp-feature{min-height:180px;padding:22px;border:1px solid #E0E7DA;border-radius:16px;background:linear-gradient(145deg,#fff,#F7F8F5);box-shadow:0 10px 28px rgba(31,41,55,.045)}.renpool .rp-feature-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin-bottom:16px;border:1px solid rgba(95,166,58,.25);border-radius:12px;background:#EDF5E7;font-size:20px}.renpool .rp-feature h3{margin:0 0 8px!important;color:#1F2937;font-size:16px}.renpool .rp-feature p{margin:0;color:#5f6874;font-size:13px;line-height:1.65}
+.renpool .rp-formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 26px}.renpool .rp-formula-card{padding:20px;border:1px solid #E2E8E0;border-radius:15px;background:linear-gradient(145deg,#fff,#F7F8F5);box-shadow:0 8px 24px rgba(31,41,55,.04)}.renpool .rp-formula-card.rp-formula-main{border-color:rgba(95,166,58,.45)}.renpool .rp-formula-title{margin-bottom:10px;color:#1f2937;font-weight:750;font-size:15px}.renpool .rp-formula{padding:13px 14px;margin:0 0 11px;border-left:4px solid #5FA63A;border-radius:9px;background:#0b1b2e;color:#E8F5DF;font:600 14px/1.8 'JetBrains Mono',monospace;overflow-x:auto}.renpool .rp-formula-card p{margin:0;color:#596579;font-size:12px;line-height:1.6}
+.renpool .rp-limit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.renpool .rp-limit-grid article{padding:16px;border:1px solid #E2E8E0;border-radius:13px;background:#fff}.renpool .rp-limit-grid b{display:block;margin-bottom:6px;color:#1f2937;font-size:13px}.renpool .rp-limit-grid p{margin:0;color:#5f6874;font-size:12px;line-height:1.6}.renpool .rp-method-links{margin-top:22px;padding-top:18px;border-top:1px solid #e2e8e0}
+@media(max-width:900px){.renpool .rp-feature-grid,.renpool .rp-limit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.renpool .rp-hero{width:calc(100vw - 32px);margin:24px 0 40px calc(50% - 50vw + 16px);min-height:100vh}.renpool .rp-hero-inner{width:min(100% - 48px,100%);padding:100px 0 70px}.renpool .rp-hero h1{font-size:clamp(36px,10vw,56px)}.renpool .rp-hero p{font-size:16px}.renpool .rp-hero-actions{flex-direction:column;align-items:stretch;gap:12px}.renpool .rp-hero .rp-btn{width:100%;padding:14px 20px}.renpool .rp-meta{gap:10px 18px}.renpool .rp-feature-grid,.renpool .rp-formula-grid,.renpool .rp-limit-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.renpool .rp-hero-inner{padding:90px 0 60px}.renpool .rp-hero h1{font-size:clamp(32px,11vw,48px);line-height:1.08}.renpool .rp-hero p{font-size:15px}.renpool .rp-meta{flex-direction:column;gap:8px}}
+
+.renpool .rp-advanced{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.renpool .rp-advanced>summary{padding:15px 17px;cursor:pointer;color:var(--gd);font-size:13px;font-weight:800;list-style:none}
+.renpool .rp-advanced>summary::-webkit-details-marker{display:none}
+.renpool .rp-advanced>summary:after{content:'+';float:right;font-size:19px;line-height:1}
+.renpool .rp-advanced[open]>summary:after{content:'−'}
+.renpool .rp-advanced>summary span{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:500}
+.renpool .rp-advanced-body{display:flex;flex-direction:column;gap:12px;padding:0 12px 12px}
+.renpool .rp-advanced-body .rp-card{background:#fbfcfa}
+.renpool .rp-field input[readonly]{background:#f1f5ee;color:#52614d}
+.renpool .rp-model-note{margin-top:14px}
+@media print{
+  body *{visibility:hidden!important}
+  .renpool #rp-results,.renpool #rp-results *{visibility:visible!important}
+  .renpool #rp-results{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+  .renpool #rp-results .rp-card,.renpool #rp-results .rp-kpi{break-inside:avoid}
+  .renpool #rp-results .rp-table{overflow:visible}
+  .renpool #rp-results table{font-size:9pt}
+  .renpool #rp-results .rp-note{display:block}
+}
+.renpool .rp-sheet{display:none}
+.renpool th:last-child{text-align:right}
+@media print{.renpool .rp-hero,.renpool .rp-section,.renpool section.rp-qa{display:none!important}}
+@media print{.renpool #rp-results .rp-sheet{display:block}.renpool .rp-sheet-info{font-size:10pt;margin-bottom:12px}.renpool .rp-sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;break-inside:avoid}.renpool .rp-sign div{height:110px;border:1px solid #999;border-radius:8px;padding:8px;font-size:10pt}}
+</style>
+<div class="renpool">
+<section class="rp-hero">
+<div class="rp-hero-bg" aria-hidden="true"></div><div class="rp-hero-grid" aria-hidden="true"></div><div class="rp-hero-scrim" aria-hidden="true"></div>
+<div class="rp-hero-inner"><div class="rp-hero-copy">
+<div class="rp-eyebrow">RenPool | Pool Heating Calculator</div>
+<h1>Swimming Pool<br><span>Heating Load</span><br>Calculator</h1>
+<p>Estimate pool-water heating demand with transparent engineering formulas. Review evaporation, convection, radiation, shell losses and warm-up duty. Compare indicative boiler and heat-pump input.</p>
+<div class="rp-hero-actions">
+<a class="rp-btn rp-btn-primary" href="#renpool-tool">Run the calculation</a>
+<a class="rp-btn rp-btn-ghost" href="docs.html">Help &amp; Documentation</a>
+<a class="rp-btn rp-btn-ghost" href="#rp-method">Calculation method</a>
+</div>
+<div class="rp-meta"><span><b>Free</b> To use</span><span><b>SI</b> Units</span><span><b>CSV</b> Export</span><span><b>No</b> Account needed</span><span><b>Browser</b> Based</span></div>
+</div></div></section>
+<div class="rp-wrap">
+<section class="rp-app" id="renpool-tool">
+<div class="rp-head"><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:#f7f8f5;border:1px solid rgba(95,166,58,.35);font-size:22px">🌊</span><div><h2 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.03em">RenPool <span style="display:inline-block;margin-left:7px;padding:3px 8px;border-radius:999px;background:rgba(95,166,58,.12);color:#4C8A2C;border:1px solid rgba(95,166,58,.28);font:700 10px 'JetBrains Mono',monospace;vertical-align:middle">v1.1</span></h2><p>Browser-based calculation · SI units · Inputs remain on this device</p></div></div><span class="rp-status">● Ready to calculate</span></div>
+<div class="rp-grid">
+<div class="rp-stack rp-input-stack">
+<div class="rp-card"><h3>Pool &amp; water conditions</h3><div class="rp-fields">
+<div class="rp-field"><label for="rp-type">Pool type</label><select id="rp-type"><option value="indoor">Indoor</option><option value="outdoor">Outdoor</option></select></div>
+<div class="rp-field"><label for="rp-shape">Pool geometry</label><select id="rp-shape"><option value="rect">Rectangular</option><option value="custom">Custom surface area</option></select></div>
+<div class="rp-field" id="rp-length"><label for="rp-L">Length (m)</label><input id="rp-L" type="number" min="0.1" step="any" value="8" required=""></div>
+<div class="rp-field" id="rp-width"><label for="rp-W">Width (m)</label><input id="rp-W" type="number" min="0.1" step="any" value="4" required=""></div>
+<div class="rp-field"><label for="rp-A">Water surface area (m²)</label><input id="rp-A" type="number" min="0.1" step="any" value="32" required=""><small id="rp-area-help">Calculated automatically from length × width.</small></div>
+<div class="rp-field"><label for="rp-D">Average water depth (m)</label><input id="rp-D" type="number" min="0.1" step="any" value="1.5" required=""></div>
+<div class="rp-field"><label for="rp-Tw">Target water temperature (°C)</label><input id="rp-Tw" type="number" step="any" value="28" required=""></div>
+<div class="rp-field"><label for="rp-Ta">Air temperature (°C)</label><input id="rp-Ta" type="number" step="any" value="26" required=""></div>
+<div class="rp-field"><label for="rp-RH">Relative humidity (%)</label><input id="rp-RH" type="number" min="1" max="100" step="any" value="60" required=""></div>
+
+</div></div>
+
+<details class="rp-advanced"><summary>Advanced settings <span>Air speed, activity, cover, heat transfer, outdoor gains, hall, equipment &amp; report details</span></summary><div class="rp-advanced-body">
+<section class="rp-card"><h3>01 · Activity, schedule &amp; cover</h3><div class="rp-fields">
+<div class="rp-field full"><label for="rp-activity">Pool activity</label><select id="rp-activity"><option value="0.5">Unoccupied / residential (0.50)</option><option value="0.65">Condominium / therapy (0.65)</option><option value="0.8">Hotel (0.80)</option><option value="1">Public / school (1.00)</option><option value="1.5">Wave pool / water features (1.50+)</option></select></div>
+<div class="rp-field"><label for="rp-v">Air speed over water (m/s)</label><input id="rp-v" type="number" min="0" step="any" value="0.1" required=""></div>
+
+<div class="rp-field"><label for="rp-hours">Heater availability (h/day)</label><input id="rp-hours" type="number" min="0.1" max="24" step="any" value="24" required=""><small>Daily heat loss is still counted over 24 hours.</small></div>
+<div class="rp-field"><label for="rp-cover">Cover evaporation reduction (%)</label><input id="rp-cover" type="number" min="0" max="100" step="any" value="0" required=""></div>
+<div class="rp-field"><label for="rp-covered">Covered hours per day (h)</label><input id="rp-covered" type="number" min="0" max="24" step="any" value="0" required=""><small>Cover savings are applied only during these hours.</small></div>
+</div></section>
+
+<section class="rp-card"><h3>02 · Surface &amp; shell heat transfer</h3><div class="rp-fields">
+<div class="rp-field"><label for="rp-Tr">Surrounding / sky temperature (°C)</label><input id="rp-Tr" type="number" step="any" value="26" required=""><small>For indoor pools, start with the surrounding air temperature.</small></div>
+<div class="rp-field"><label for="rp-Tg">Ground temperature (°C)</label><input id="rp-Tg" type="number" step="any" value="18" required=""></div>
+<div class="rp-field"><label for="rp-U">Pool wall + floor U-value (W/m²·K)</label><input id="rp-U" type="number" min="0" step="any" value="0.8" required=""></div>
+<div class="rp-field"><label for="rp-hc">Convection coefficient hc (W/m²·K)</label><input id="rp-hc" type="number" min="0" step="any" value="5" required=""><small>Use a justified project value.</small></div>
+<div class="rp-field"><label for="rp-As">Wetted shell area (m²)</label><input id="rp-As" type="number" min="0" step="any" value="68" required=""><small>Estimated from pool size. For custom shapes, you can overwrite it.</small></div>
+<div class="rp-field"><label for="rp-emiss">Water surface emissivity (0–1)</label><input id="rp-emiss" type="number" min="0" max="1" step="any" value="0.96" required=""></div>
+</div></section>
+
+<section class="rp-card"><h3>03 · Outdoor gains &amp; make-up water</h3><div class="rp-fields">
+<div class="rp-field"><label for="rp-solar">Outdoor solar irradiance (W/m²)</label><input id="rp-solar" type="number" min="0" step="any" value="0" required=""></div>
+<div class="rp-field"><label for="rp-solarF">Solar absorption × shading (0–1)</label><input id="rp-solarF" type="number" min="0" max="1" step="any" value="0.65" required=""></div>
+<div class="rp-field"><label for="rp-makeup">Make-up water (L/day)</label><input id="rp-makeup" type="number" min="0" step="any" value="100" required=""></div>
+<div class="rp-field"><label for="rp-Tm">Make-up water temperature (°C)</label><input id="rp-Tm" type="number" step="any" value="12" required=""></div>
+</div></section>
+
+<section class="rp-card"><h3>04 · Warm-up &amp; plant selection</h3><div class="rp-fields">
+<div class="rp-field"><label for="rp-Ti">Initial water temperature (°C)</label><input id="rp-Ti" type="number" step="any" value="15" required=""></div>
+<div class="rp-field"><label for="rp-t">Desired warm-up time (h)</label><input id="rp-t" type="number" min="0.1" step="any" value="24" required=""></div>
+<div class="rp-field"><label for="rp-eta">Heater efficiency (0–1)</label><input id="rp-eta" type="number" min="0.01" max="1" step="any" value="0.9" required=""></div>
+<div class="rp-field"><label for="rp-COP">Heat-pump COP</label><input id="rp-COP" type="number" min="0.1" step="any" value="4" required=""></div>
+<div class="rp-field"><label for="rp-HV">Fuel heating value (kWh/unit)</label><input id="rp-HV" type="number" min="0.1" step="any" value="10.55" required=""><small>Replace the example with the supplier's value.</small></div>
+</div></section>
+<section class="rp-card"><h3>05 · Pool hall &amp; plant sizing</h3><div class="rp-fields">
+<div class="rp-field"><label for="rp-hall">Pool hall floor area (m²)</label><input id="rp-hall" type="number" min="0" step="any" value="0"><small>Indoor only. 0 leaves the hall out.</small></div>
+<div class="rp-field"><label for="rp-hallq">Hall heat loss (W/m²)</label><input id="rp-hallq" type="number" min="0" step="any" value="140"><small>About 120 kcal/h per m².</small></div>
+<div class="rp-field"><label for="rp-bf">Boiler factor</label><input id="rp-bf" type="number" min="0" step="any" value="1"><small>Common allowance: 1.2</small></div>
+<div class="rp-field"><label for="rp-mf">Burner factor</label><input id="rp-mf" type="number" min="0" step="any" value="1"><small>Common allowance: 1.1</small></div>
+</div></section>
+
+<section class="rp-card"><h3>06 · Report details (optional)</h3><div class="rp-fields">
+<div class="rp-field"><label for="rp-client">Client</label><input id="rp-client" type="text" autocomplete="off"></div>
+<div class="rp-field"><label for="rp-address">Project address</label><input id="rp-address" type="text" autocomplete="off"></div>
+<div class="rp-field"><label for="rp-designer">Designer</label><input id="rp-designer" type="text" autocomplete="off"></div>
+<div class="rp-field"><label for="rp-license">Licence / membership no.</label><input id="rp-license" type="text" autocomplete="off"></div>
+<div class="rp-field"><label for="rp-contractor">Gas contractor</label><input id="rp-contractor" type="text" autocomplete="off"></div>
+<div class="rp-field"><label for="rp-date">Design date</label><input id="rp-date" type="date" autocomplete="off"></div>
+</div></section>
+
+</div></details>
+
+<div class="rp-actions"><button type="button" id="rp-calc">Calculate loads</button><button type="button" class="rp-secondary" id="rp-reset">Reset defaults</button><button type="button" class="rp-secondary" id="rp-csv">Export CSV</button><button type="button" class="rp-secondary" id="rp-print">Print results</button></div>
+<div class="rp-error" id="rp-error" role="alert" aria-live="polite"></div>
+<div class="rp-note rp-warning rp-model-note" id="rp-model-note">Preliminary estimate only. Confirm project assumptions and have a qualified engineer review equipment selection.</div>
+</div>
+
+<div class="rp-stack rp-results" id="rp-results">
+<div class="rp-kpis">
+<div class="rp-kpi"><span>Continuous steady-state load</span><strong id="rp-steady">—</strong><small>kW thermal · average net load</small></div>
+<div class="rp-kpi"><span>Daily thermal energy</span><strong id="rp-energy">—</strong><small>kWh/day · 24-hour heat loss</small></div>
+<div class="rp-kpi"><span>Maintenance output required</span><strong id="rp-maintenance">—</strong><small>kW thermal · at stated heater hours</small></div>
+<div class="rp-kpi"><span>Initial warm-up rate</span><strong id="rp-start">—</strong><small>kW thermal · separate start-up duty</small></div>
+<div class="rp-kpi"><span>Combined peak estimate</span><strong id="rp-peak">—</strong><small>kW thermal · maintenance + warm-up</small></div>
+<div class="rp-kpi"><span>Evaporation rate</span><strong id="rp-evap">—</strong><small>kg/h · daily average</small></div>
+<div class="rp-kpi"><span>Boiler / heater input</span><strong id="rp-input">—</strong><small>kW input at stated efficiency</small></div>
+<div class="rp-kpi"><span>Heat-pump electricity</span><strong id="rp-electric">—</strong><small>kW electrical at stated COP</small></div>
+<div class="rp-kpi"><span>Fuel consumption</span><strong id="rp-fuel">—</strong><small id="rp-fuel-note">fuel units/h at combined peak</small></div>
+</div>
+<div class="rp-card"><h3>Load breakdown · kW thermal</h3><div class="rp-table"><table><thead><tr><th>Component</th><th>Calculation basis</th><th>Load (kW)</th></tr></thead><tbody id="rp-rows"></tbody></table></div></div>
+<div class="rp-card"><h3>Plant sizing</h3><div class="rp-table"><table><thead><tr><th>Item</th><th>kcal/h</th><th>kW</th></tr></thead><tbody id="rp-plant"></tbody></table></div><div id="rp-gas" style="margin-top:10px;font-size:13px;font-weight:700"></div></div>
+<div class="rp-sheet" id="rp-sheet"><div class="rp-sheet-info" id="rp-sheet-info"></div><div class="rp-sign"><div>Designer signature and stamp</div><div>Gas contractor signature and stamp</div></div></div>
+<div class="rp-card"><h3>Design checks</h3><div id="rp-checks" style="font-size:12px;color:#5f6874;line-height:1.8"></div></div>
+<div class="rp-note rp-warning"><strong>Preliminary estimate only.</strong> Outdoor evaporation and weather are time-dependent; this outdoor mode retains the same simplified empirical evaporation relation as indoor mode. It is not a full outdoor wind-and-weather model. Do not select or procure equipment from this estimate alone.</div>
+</div>
+</div></section>
+<section class="rp-section" id="rp-method">
+<span class="rp-kicker">How it works</span>
+<h2>How RenPool Estimates Pool Heating Demand</h2>
+<p>RenPool estimates the heat needed to maintain pool temperature and warm the initial water volume. It shows each load component separately.</p>
+<div class="rp-feature-grid">
+<article class="rp-feature"><div class="rp-feature-icon">💧</div><h3>Evaporation estimate</h3><p>Uses water temperature, air dew point, air speed and pool activity.</p></article>
+<article class="rp-feature"><div class="rp-feature-icon">🌡️</div><h3>Surface heat transfer</h3><p>Estimates convection and long-wave radiation at the water surface.</p></article>
+<article class="rp-feature"><div class="rp-feature-icon">🧱</div><h3>Shell and make-up losses</h3><p>Includes conduction through the wetted shell and replacement-water heating.</p></article>
+<article class="rp-feature"><div class="rp-feature-icon">☀️</div><h3>Outdoor solar gain</h3><p>Subtracts the solar gain entered for an outdoor design case.</p></article>
+<article class="rp-feature"><div class="rp-feature-icon">⏱️</div><h3>Separate warm-up duty</h3><p>Calculates the average rate needed to raise the initial water temperature.</p></article>
+<article class="rp-feature"><div class="rp-feature-icon">⚙️</div><h3>Plant input estimate</h3><p>Converts thermal duty to heater input or heat-pump electricity.</p></article>
+</div>
+<h3>Calculation method</h3>
+<div class="rp-formula-grid">
+<article class="rp-formula-card rp-formula-main"><div class="rp-formula-title">Steady-state pool load</div><div class="rp-formula">Q̇steady = Q̇evap + Q̇conv + Q̇rad + Q̇shell + Q̇makeup − Q̇solar</div><p>Losses are positive; gains are subtracted.</p></article>
+<article class="rp-formula-card"><div class="rp-formula-title">Evaporation · ASHRAE SI</div><div class="rp-formula">Q̇evap = A × (0.089 + 0.0782v) × (pw − pa) × Fa × Fcover</div><p>Fcover = 1 − (cover reduction × covered hours ÷ 24). Cover savings are time-weighted over the day. Outdoor mode uses this same simplified empirical evaporation relation and does not model changing wind or weather.</p></article>
+<article class="rp-formula-card"><div class="rp-formula-title">Convection</div><div class="rp-formula">Q̇conv = hc × A × (Tw − Ta)</div><p>Water-to-air sensible heat transfer.</p></article>
+<article class="rp-formula-card"><div class="rp-formula-title">Long-wave radiation</div><div class="rp-formula">Q̇rad = εσA[(Tw+273.15)⁴ − (Tr+273.15)⁴]</div><p>Net exchange with surroundings or sky.</p></article>
+<article class="rp-formula-card"><div class="rp-formula-title">Shell conduction</div><div class="rp-formula">Q̇shell = U × As × (Tw − Tg)</div><p>Heat transfer through wetted walls and floor.</p></article>
+<article class="rp-formula-card"><div class="rp-formula-title">Make-up water</div><div class="rp-formula">Q̇makeup = ṁ × cp × (Tw − Tm)</div><p>Heating replacement water to setpoint.</p></article>
+<article class="rp-formula-card"><div class="rp-formula-title">Initial warm-up</div><div class="rp-formula">Q̇start = ρVcp(Tw − Ti) ÷ (3600t)</div><p>Average heating rate over the selected time.</p></article>
+<article class="rp-formula-card"><div class="rp-formula-title">Equipment input</div><div class="rp-formula">Pheater = Q̇required ÷ η<br>PHP = Q̇required ÷ COP</div><p>Uses the entered efficiency or COP.</p></article>
+</div>
+<div class="rp-note">Evaporation follows a simplified ASHRAE SI empirical relationship. Vapour pressures are calculated at water temperature and room-air dew point. This is not a complete natatorium HVAC calculation.</div>
+<h3>Scope and limitations</h3>
+<div class="rp-limit-grid">
+<article><b>Water-side estimate</b><p>Pool-water heating only; no dehumidifier or ventilation sizing.</p></article>
+<article><b>User-defined weather</b><p>No automatic hourly wind, sky or solar weather model.</p></article>
+<article><b>Peak solar input</b><p>Solar gain is entered by the user; no annual solar simulation.</p></article>
+<article><b>Excluded plant losses</b><p>Pipework, storage and distribution losses are not modelled by default.</p></article>
+<article><b>Variable pool use</b><p>Features and changing occupancy may need separate cases.</p></article>
+<article><b>Preliminary sizing only</b><p>Confirm plant capacity with manufacturer data and engineering review.</p></article>
+</div>
+<p class="rp-method-links">For input definitions and step-by-step instructions, read the <a href="docs.html">RenPool Help &amp; Documentation</a>. See also the <a href="https://renwaves.com/swimming-pool-heating-load-calculation/">pool heat-loss handbook</a> and the <a href="https://handbook.ashrae.org/handbooks/A19/SI/a19_ch06/a19_ch06_si.aspx" target="_blank" rel="noopener">ASHRAE Handbook chapter on indoor swimming pools</a>.</p>
+</section>
+<style>
+/* ═══════════ RENWAVES · RENSYS FAQ · scoped rp-qa ═══════════ */
+.rp-qa{
+  --rf-green:#5FA63A; --rf-green-deep:#4C8A2C;
+  --rf-tint:#EDF5E3; --rf-bg:#FCFDFB;
+  --rf-ink:#182420; --rf-ink2:#5F6F63; --rf-line:#E0E7DA;
+  --rf-mono:'JetBrains Mono',ui-monospace,monospace;
+  --rf-sans:'Inter',system-ui,-apple-system,sans-serif;
+
+  width:100vw; margin-left:calc(50% - 50vw);
+  padding:clamp(72px,9vw,110px) 24px;
+  background:var(--rf-bg);
+  font-family:var(--rf-sans);
+  box-sizing:border-box;
+}
+.rp-qa *, .rp-qa *::before, .rp-qa *::after{ box-sizing:border-box; }
+.rp-qa-inner{ max-width:860px; margin:0 auto; }
+
+/* Header */
+.rp-qa-head{ text-align:center; margin-bottom:48px; }
+.rp-qa-eyebrow{
+  display:inline-block; font-family:var(--rf-mono); font-size:.72rem; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--rf-green-deep); background:var(--rf-tint);
+  border:1px solid rgba(95,166,58,.35); border-radius:999px; padding:8px 16px;
+}
+.rp-qa-title{
+  margin:20px 0 0; font-weight:800; letter-spacing:-.035em; color:var(--rf-ink); font-size:clamp(30px,3.6vw,44px); line-height:1.12;
+}
+.rp-qa-title span{ color:var(--rf-green); }
+.rp-qa-sub{ margin:14px auto 0; max-width:560px; color:var(--rf-ink2); font-size:1.02rem; line-height:1.65; }
+
+/* Accordion */
+.rp-qa-list{ display:flex; flex-direction:column; gap:14px; }
+.rp-qa-item{
+  background:#fff; border:1px solid var(--rf-line); border-radius:14px;
+  overflow:hidden; transition:border-color .3s, box-shadow .3s;
+}
+.rp-qa-item[open]{
+  border-color:rgba(95,166,58,.45);
+  box-shadow:0 14px 32px rgba(24,36,32,.08);
+}
+.rp-qa-item summary{
+  display:flex; align-items:center; gap:16px;
+  padding:18px 22px; cursor:pointer; list-style:none;
+  font-size:1rem; font-weight:700; color:var(--rf-ink);
+  transition:background .25s;
+}
+.rp-qa-item summary::-webkit-details-marker{ display:none; }
+.rp-qa-item summary:hover{ background:rgba(95,166,58,.05); }
+.rp-qa-index{
+  font-family:var(--rf-mono); font-size:.72rem; font-weight:600;
+  color:rgba(95,166,58,.6); flex:none;
+}
+.rp-qa-item summary i{
+  margin-left:auto; flex:none; position:relative; width:16px; height:16px;
+  transition:transform .3s;
+}
+.rp-qa-item summary i::before,
+.rp-qa-item summary i::after{
+  content:""; position:absolute; background:var(--rf-green-deep); border-radius:2px;
+}
+.rp-qa-item summary i::before{ left:7px; top:0; width:2px; height:16px; }
+.rp-qa-item summary i::after{ left:0; top:7px; width:16px; height:2px; }
+.rp-qa-item[open] summary i{ transform:rotate(45deg); }
+
+.rp-qa-item p{
+  margin:0; padding:0 22px 20px 60px;
+  font-size:.92rem; line-height:1.7; color:var(--rf-ink2);
+}
+.rp-qa-item p a{ color:var(--rf-green-deep); font-weight:600; }
+
+@media (max-width:640px){
+  .rp-qa-item p{ padding-left:22px; }
+}
+</style>
+<section class="rp-qa" id="renpool-faq"><div class="rp-qa-inner">
+<header class="rp-qa-head"><span class="rp-qa-eyebrow">FAQ</span><h2 class="rp-qa-title">RenPool, <span>answered</span></h2><p class="rp-qa-sub">Quick answers about how the calculator works and what it can and cannot do.</p></header>
+<div class="rp-qa-list">
+<details class="rp-qa-item"><summary><span class="rp-qa-index">01</span>What pool dimensions can I enter?<i></i></summary><p>For a rectangular pool, enter length, width and average depth. For irregular geometry, enter a custom water surface area and average depth; the calculator derives water volume from these values.</p></details>
+<details class="rp-qa-item"><summary><span class="rp-qa-index">02</span>Which operating conditions affect the estimate?<i></i></summary><p>Water and air temperatures, relative humidity, air speed, pool activity, cover use and indoor or outdoor operation influence the calculated heat balance.</p></details>
+<details class="rp-qa-item"><summary><span class="rp-qa-index">03</span>How should I interpret the heat-pump result?<i></i></summary><p>The electrical input is an estimate based on the COP you enter. Actual COP and available capacity vary with source temperature, leaving-water temperature and the selected unit.</p></details>
+<details class="rp-qa-item"><summary><span class="rp-qa-index">04</span>Can I save or share a calculation?<i></i></summary><p>Use the CSV export to save the entered assumptions and calculated results for review or sharing. The print option can produce a paper or PDF copy from your browser.</p></details>
+<details class="rp-qa-item"><summary><span class="rp-qa-index">05</span>What is excluded from the RenPool estimate?<i></i></summary><p>It does not model annual weather, detailed natatorium ventilation or dehumidification, time-varying pool use, full plant distribution losses or manufacturer-specific equipment curves.</p></details>
+</div></div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What pool dimensions can I enter?", "acceptedAnswer": {"@type": "Answer", "text": "For a rectangular pool, enter length, width and average depth. For irregular geometry, enter a custom water surface area and average depth; the calculator derives water volume from these values."}}, {"@type": "Question", "name": "Which operating conditions affect the estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Water and air temperatures, relative humidity, air speed, pool activity, cover use and indoor or outdoor operation influence the calculated heat balance."}}, {"@type": "Question", "name": "How should I interpret the heat-pump result?", "acceptedAnswer": {"@type": "Answer", "text": "The electrical input is an estimate based on the COP you enter. Actual COP and available capacity vary with source temperature, leaving-water temperature and the selected unit."}}, {"@type": "Question", "name": "Can I save or share a calculation?", "acceptedAnswer": {"@type": "Answer", "text": "Use the CSV export to save the entered assumptions and calculated results for review or sharing. The print option can produce a paper or PDF copy from your browser."}}, {"@type": "Question", "name": "What is excluded from the RenPool estimate?", "acceptedAnswer": {"@type": "Answer", "text": "It does not model annual weather, detailed natatorium ventilation or dehumidification, time-varying pool use, full plant distribution losses or manufacturer-specific equipment curves."}}]}</script>
+</div></div>
+</div></div>
+<script>
+(function(){
+function initRenPool(){
+ const root=document.getElementById('renpool-tool');
+ if(!root || root.dataset.rpInitialized==='1') return false;
+ root.dataset.rpInitialized='1';
+ try {
+ const root=document.getElementById('renpool-tool');
+  root.dataset.rpInitialized='1';
+ try {
+
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value);
+const defaults={'rp-type':'indoor','rp-shape':'rect','rp-L':8,'rp-W':4,'rp-A':32,'rp-D':1.5,'rp-hours':24,'rp-Tw':28,'rp-Ta':26,'rp-RH':60,'rp-v':0.1,'rp-activity':0.5,'rp-cover':0,'rp-covered':0,'rp-emiss':0.96,'rp-Tr':26,'rp-Tg':18,'rp-U':0.8,'rp-hc':5,'rp-As':68,'rp-solar':0,'rp-solarF':0.65,'rp-makeup':100,'rp-Tm':12,'rp-Ti':15,'rp-t':24,'rp-eta':0.9,'rp-COP':4,'rp-HV':10.55,'rp-hall':0,'rp-hallq':140,'rp-bf':1,'rp-mf':1};
+const labels={'rp-L':'Pool length (m)','rp-W':'Pool width (m)','rp-A':'Water surface area (m²)','rp-D':'Average water depth (m)','rp-hours':'Heater availability (h/day)','rp-Tw':'Target water temperature (°C)','rp-Ta':'Air temperature (°C)','rp-RH':'Relative humidity (%)','rp-v':'Air speed over water (m/s)','rp-activity':'Pool activity factor','rp-cover':'Cover evaporation reduction (%)','rp-covered':'Covered hours per day (h)','rp-emiss':'Water surface emissivity','rp-Tr':'Surrounding / sky temperature (°C)','rp-Tg':'Ground temperature (°C)','rp-U':'Pool wall + floor U-value (W/m²·K)','rp-hc':'Convection coefficient hc (W/m²·K)','rp-As':'Wetted shell area (m²)','rp-solar':'Outdoor solar irradiance (W/m²)','rp-solarF':'Solar absorption × shading factor','rp-makeup':'Make-up water (L/day)','rp-Tm':'Make-up water temperature (°C)','rp-Ti':'Initial water temperature (°C)','rp-t':'Desired warm-up time (h)','rp-eta':'Heater efficiency','rp-COP':'Heat-pump COP','rp-HV':'Fuel heating value (kWh/unit)','rp-hall':'Pool hall floor area (m²)','rp-hallq':'Hall heat loss (W/m²)','rp-bf':'Boiler factor','rp-mf':'Burner factor'};
+const textFields={'rp-client':'Client','rp-address':'Project address','rp-designer':'Designer','rp-license':'Licence / membership no.','rp-contractor':'Gas contractor','rp-date':'Design date'};
+let latest={};
+function psat(t){return 610.94*Math.exp((17.625*t)/(t+243.04));}
+function fmt(x,d=2){return Number.isFinite(x)?(x+0).toLocaleString('en-US',{maximumFractionDigits:d}):'—';}
+function clearResults(){['steady','energy','maintenance','start','peak','evap','input','electric','fuel'].forEach(k=>$('rp-'+k).textContent='—');$('rp-fuel-note').textContent='fuel units/h at combined peak';$('rp-rows').innerHTML='';$('rp-checks').innerHTML='';$('rp-plant').innerHTML='';$('rp-gas').textContent='';latest={};}
+function setError(message){if(message)clearResults();$('rp-error').textContent=message;$('rp-error').style.display=message?'block':'none';}
+function syncGeometry(){
+const custom=$('rp-shape').value==='custom';
+$('rp-length').style.display=custom?'none':'';
+$('rp-width').style.display=custom?'none':'';
+$('rp-A').readOnly=!custom;
+$('rp-area-help').textContent=custom?'Enter the measured water surface area.':'Calculated automatically from length × width.';
+if(!custom){
+delete $('rp-As').dataset.manual;
+const L=num('rp-L'),W=num('rp-W'),D=num('rp-D');
+if(Number.isFinite(L)&&Number.isFinite(W)&&L>0&&W>0)$('rp-A').value=String(L*W);
+if(Number.isFinite(L)&&Number.isFinite(W)&&Number.isFinite(D)&&L>0&&W>0&&D>0)$('rp-As').value=String(L*W+2*(L+W)*D);
+}
+const As=$('rp-As');
+if(custom&&As.dataset.manual!=='1'){
+const A=num('rp-A'),D=num('rp-D');
+if(A>0&&D>0)As.value=String(Math.round((A+4*Math.sqrt(A)*D)*10)/10);
+}
+}
+function calculate(){
+const numericIds=Object.keys(labels);
+const missing=numericIds.filter(id=>$(id).value.trim()===''||!Number.isFinite(Number($(id).value)));
+if(missing.length){setError('Complete every numeric field. Missing or invalid: '+missing.map(id=>labels[id]).join(', ')+'.');return false;}
+const A=num('rp-A'),D=num('rp-D'),L=num('rp-L'),W=num('rp-W'),Tw=num('rp-Tw'),Ta=num('rp-Ta'),RH=num('rp-RH'),v=num('rp-v'),Fa=num('rp-activity'),cover=num('rp-cover')/100,covered=num('rp-covered'),hours=num('rp-hours'),As=num('rp-As'),U=num('rp-U'),hc=num('rp-hc'),emiss=num('rp-emiss'),solar=num('rp-solar'),solarF=num('rp-solarF'),makeup=num('rp-makeup'),Ti=num('rp-Ti'),t=num('rp-t'),eta=num('rp-eta'),COP=num('rp-COP'),HV=num('rp-HV');
+const errors=[];
+if(0>=A||0>=D)errors.push('Water surface area and average depth must be greater than zero.');
+if($('rp-shape').value==='rect'&&(0>=L||0>=W))errors.push('Pool length and width must be greater than zero.');
+if(0>=hours||hours>24)errors.push('Heater availability must be greater than 0 and no more than 24 hours/day.');
+if(0>covered||covered>24)errors.push('Covered hours must be between 0 and 24 hours/day.');
+if(0>=RH||RH>100)errors.push('Relative humidity must be greater than 0 and no more than 100%.');
+if(0>v||0>=Fa)errors.push('Air speed cannot be negative and pool activity must be greater than zero.');
+if(0>cover||cover>1)errors.push('Cover reduction must be between 0 and 100%.');
+if(0>As||0>U||0>hc||0>makeup||0>solar)errors.push('Shell area, U-value, convection coefficient, make-up water and solar irradiance cannot be negative.');
+if(0>emiss||emiss>1||0>solarF||solarF>1)errors.push('Emissivity and solar absorption/shading factor must be between 0 and 1.');
+if(0>=t||0>=eta||eta>1||0>=COP||0>=HV)errors.push('Warm-up time and COP/heating value must be positive; heater efficiency must be greater than 0 and no more than 1.');
+if(-273.15>=Tw||-273.15>=Ta||-273.15>=num('rp-Tr')||-273.15>=num('rp-Tg')||-273.15>=num('rp-Tm')||-273.15>=Ti)errors.push('Temperatures must be above absolute zero.');
+const hall=num('rp-hall'),hallq=num('rp-hallq'),bf=num('rp-bf'),mf=num('rp-mf');
+if(0>hall||0>hallq)errors.push('Pool hall area and hall heat loss cannot be negative.');
+if(1>bf||1>mf||bf>3||mf>3)errors.push('Boiler and burner factors must be between 1 and 3.');
+if(errors.length){setError(errors.join(' '));return false;}
+setError('');
+const V=A*D,rho=998,cp=4.186,hfg=2440;
+const pw=psat(Tw),pa=psat(Ta)*RH/100;
+const coverFactor=1-cover*(covered/24);
+const qevapW=A*(0.089+0.0782*v)*Math.max(0,pw-pa)*Fa*coverFactor;
+const mevap=qevapW*3.6/hfg;
+const qconvW=hc*A*(Tw-Ta);
+const sig=5.670374419e-8,Tk=Tw+273.15,Tr=num('rp-Tr')+273.15;
+const qradW=emiss*sig*A*(Math.pow(Tk,4)-Math.pow(Tr,4));
+const qshellW=U*As*(Tw-num('rp-Tg'));
+const qmakeW=(makeup/1000/86400)*rho*cp*1000*(Tw-num('rp-Tm'));
+const qsolarW=$('rp-type').value==='outdoor'?A*solar*solarF:0;
+const components=[['Evaporation',qevapW/1000,'Area × velocity factor × vapour-pressure difference × activity'],['Convection',qconvW/1000,'hc × area × (water temperature − air temperature)'],['Long-wave radiation',qradW/1000,'Stefan–Boltzmann net exchange'],['Pool shell conduction',qshellW/1000,'U × wetted shell area × (water − ground temperature)'],['Make-up water',qmakeW/1000,'Daily make-up flow × water heat capacity × temperature difference'],['Solar gain',-qsolarW/1000,'Outdoor pool only; gain is subtracted']];
+const signedNet=components.reduce((sum,row)=>sum+row[1],0);
+const steady=Math.max(0,signedNet);
+const dailyThermal=steady*24;
+const maintenance=dailyThermal/hours;
+const start=Math.max(0,rho*V*cp*Math.max(0,Tw-Ti)/(3600*t));
+const peak=maintenance+start;
+const input=peak/eta,electric=peak/COP,dailyFuel=dailyThermal/eta/HV,fuelFlow=input/HV;
+const checks=[];
+if($('rp-type').value==='outdoor')checks.push('Outdoor mode uses the same simplified empirical evaporation relation as indoor mode. Wind, changing weather, sky temperature and hourly solar conditions are not dynamically modelled.');
+if(v>0.15)checks.push('The air-speed term is included in the velocity-dependent equation. This input is above the commonly used simplified range; confirm the method and assumptions with a specialist.');
+if($('rp-type').value==='indoor'&&Tw>Ta)checks.push('Air is cooler than the water, increasing convective and evaporative losses. Review the indoor air-temperature setpoint.');
+if($('rp-type').value==='indoor'&&(40>RH||RH>60))checks.push('Relative humidity is outside the commonly cited 40–60% natatorium range; confirm the project design criteria.');
+if(covered>0&&cover>0)checks.push('Cover savings are time-weighted over the entered covered hours only. Confirm the cover reduction and actual operating schedule.');
+if(steady===0)checks.push('The signed heat balance is zero or negative after gains. Check assumptions; this does not mean installed capacity is zero.');
+if(!checks.length)checks.push('No automatic input-range flags. This is not a standards-compliance check.');
+$('rp-steady').textContent=fmt(steady);
+$('rp-energy').textContent=fmt(dailyThermal);
+$('rp-maintenance').textContent=fmt(maintenance);
+$('rp-start').textContent=fmt(start);
+$('rp-peak').textContent=fmt(peak);
+$('rp-evap').textContent=fmt(mevap);
+$('rp-input').textContent=fmt(input);
+$('rp-electric').textContent=fmt(electric);
+$('rp-fuel').textContent=fmt(fuelFlow);
+$('rp-fuel-note').textContent=fmt(dailyFuel)+' fuel units/day at steady-state duty';
+$('rp-rows').innerHTML=components.map(row=>'<tr><td>'+row[0]+'</td><td>'+row[2]+'</td><td>'+fmt(row[1])+'</td></tr>').join('')+'<tr><td><strong>Net steady-state load</strong></td><td>Maximum of zero and signed component sum</td><td><strong>'+fmt(steady)+'</strong></td></tr><tr><td>Daily thermal energy</td><td>Steady-state load × 24 h</td><td>'+fmt(dailyThermal)+'</td></tr><tr><td>Maintenance output</td><td>Daily thermal energy ÷ heater availability</td><td>'+fmt(maintenance)+'</td></tr><tr><td>Initial warm-up</td><td>Water mass × cp × temperature rise ÷ warm-up time</td><td>'+fmt(start)+'</td></tr><tr><td><strong>Combined peak estimate</strong></td><td>Maintenance output + warm-up rate</td><td><strong>'+fmt(peak)+'</strong></td></tr>';
+const hallKW=$('rp-type').value==='indoor'?hall*hallq/1000:0;
+const total=peak+hallKW,boiler=total*bf,burner=boiler*mf,gas=burner/HV;
+const plant=[['Pool heating load (peak)',peak],['Pool hall heat loss',hallKW],['Total load',total],['Boiler capacity (total × '+bf+')',boiler],['Burner capacity (boiler × '+mf+')',burner]];
+$('rp-plant').innerHTML=plant.map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt(r[1]*859.845,0)+'</td><td>'+fmt(r[1])+'</td></tr>').join('');
+$('rp-gas').textContent='Gas flow at burner capacity: '+fmt(gas)+' units/h (m³/h for natural gas)';
+const info=$('rp-sheet-info');info.textContent='';Object.entries(textFields).forEach(([id,name])=>{const line=document.createElement('div');line.textContent=name+': '+$(id).value;info.appendChild(line);});
+$('rp-checks').innerHTML=checks.map(x=>'<p>• '+x+'</p>').join('');
+$('rp-model-note').textContent=$('rp-type').value==='outdoor'?'Outdoor mode is indicative only: it uses the same simplified empirical evaporation relation as indoor mode and does not model changing wind, weather or hourly solar conditions.':'Preliminary estimate only. Confirm design conditions, evaporation assumptions, cover performance, shell construction and operating schedule before equipment selection.';
+const values={};numericIds.forEach(id=>values[labels[id]]=$(id).value);values['Pool type']=$('rp-type').selectedOptions[0].text;values['Pool geometry']=$('rp-shape').selectedOptions[0].text;values['Calculated water volume (m³)']=V;values['Calculated shell area (m²)']=As;
+Object.entries(textFields).forEach(([id,name])=>{if($(id).value)values[name]=$(id).value;});
+latest={plant:[...plant.map(r=>[r[0]+' (kW)',r[1]]),['Gas flow at burner capacity (units/h)',gas]],values,components,steady,dailyThermal,maintenance,start,peak,input,electric,mevap,dailyFuel,fuelFlow};
+return true;
+}
+$('rp-calc').addEventListener('click',calculate);
+$('rp-reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([id,value])=>$(id).value=value);Object.keys(textFields).forEach(id=>$(id).value='');delete $('rp-As').dataset.manual;syncGeometry();calculate();});
+$('rp-shape').addEventListener('change',()=>{syncGeometry();calculate();});
+['rp-L','rp-W','rp-D','rp-A'].forEach(id=>$(id).addEventListener('input',()=>{syncGeometry();calculate();}));
+$('rp-As').addEventListener('input',()=>{$('rp-As').dataset.manual='1';});
+document.querySelectorAll('.renpool input,.renpool select').forEach(el=>{if(!['rp-L','rp-W','rp-D','rp-A','rp-shape'].includes(el.id)){el.addEventListener('change',calculate);}});
+$('rp-csv').addEventListener('click',()=>{if(!calculate())return;const rows=[['Item','Value'],...Object.entries(latest.values),['Continuous steady-state load (kW thermal)',latest.steady],['Daily thermal energy (kWh/day)',latest.dailyThermal],['Maintenance output required (kW thermal)',latest.maintenance],['Initial warm-up rate (kW thermal)',latest.start],['Combined peak estimate (kW thermal)',latest.peak],['Boiler / heater input (kW)',latest.input],['Heat-pump electricity (kW)',latest.electric],['Evaporation rate (kg/h)',latest.mevap],['Fuel consumption (units/h)',latest.fuelFlow],['Fuel consumption (units/day)',latest.dailyFuel],...latest.components.map(row=>[row[0]+' (kW thermal)',row[1]]),...latest.plant];const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/^([=+@])/,"'$1").replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='renpool-results.csv';a.click();URL.revokeObjectURL(url);});
+$('rp-print').addEventListener('click',()=>{if(calculate())window.print();});
+syncGeometry();
+calculate();
+
+ } catch(error) {
+   root.dataset.rpInitialized='0';
+   const box=document.getElementById('rp-error');
+   if(box){box.textContent='The calculator could not start: '+error.message+'. Please reload the page or contact Renwaves support.';box.style.display='block';}
+   console.error('RenPool initialization error:',error);
+ }
+   return true;
+ } catch(error) {
+   root.dataset.rpInitialized='0';
+   const box=document.getElementById('rp-error');
+   if(box){box.textContent='The calculator could not start: '+error.message+'. Please reload the page or contact Renwaves support.';box.style.display='block';}
+   console.error('RenPool initialization error:',error);
+   return false;
+ }
+}
+let observer=null, retryTimer=null, attempts=0;
+function boot(){
+ if(initRenPool()){
+   if(observer) observer.disconnect();
+   if(retryTimer) clearInterval(retryTimer);
+ }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot,{once:true});
+else boot();
+window.addEventListener('load',boot,{once:true});
+if(document.documentElement){
+ observer=new MutationObserver(boot);
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+}
+retryTimer=setInterval(()=>{
+ attempts++;
+ boot();
+ if(attempts>=40){
+   clearInterval(retryTimer);
+   if(observer) observer.disconnect();
+ }
+},500);
+})();
+</script>
+</body>
+</html>
